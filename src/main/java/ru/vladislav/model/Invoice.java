@@ -1,8 +1,13 @@
 package ru.vladislav.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+@Getter
+@Setter
 public class Invoice extends Document {
     private String currency;
     private double exchangeRate;

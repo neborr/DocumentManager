@@ -1,8 +1,13 @@
 package ru.vladislav.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+@Getter
+@Setter
 public class PaymentRequest extends Document {
     private String contractor;
     private String currency;
