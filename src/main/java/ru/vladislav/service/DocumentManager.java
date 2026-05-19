@@ -1,31 +1,35 @@
 package ru.vladislav.service;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import ru.vladislav.exception.DocumentException;
 import ru.vladislav.model.Document;
-import java.util.ArrayList;
-import java.util.Collections;
+import ru.vladislav.repository.DocumentRepository;
+
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
 public class DocumentManager {
-    private final List<Document> documents = new ArrayList<>();
 
+    private final DocumentRepository repository;
+
+    @Transactional
     public void addDocument(Document doc) {
-        if (doc != null) {
-            documents.add(doc);
+        if (repository.existsByNumber(doc.getNumber())) {
+            throw new DocumentException("Документ с номером " + doc.getNumber() + " уже существует!");
         }
+        repository.save(doc);
     }
 
+    @Transactional(readOnly = true)
     public List<Document> getDocuments() {
-        return Collections.unmodifiableList(documents);
+        return repository.findAll();
     }
 
-    public void deleteSelected() {
-        documents.removeIf(Document::isSelected);
-    }
-
-    public Document getDocument(int index) {
-        if (index >= 0 && index < documents.size()) {
-            return documents.get(index);
-        }
-        return null;
+    @Transactional
+    public void deleteDocument(Document doc) {
+        repository.delete(doc);
     }
 }

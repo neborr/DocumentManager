@@ -1,19 +1,38 @@
 package ru.vladislav.model;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
-@Getter
-@Setter
+@Entity
+@Table(name = "documents")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "doc_type")
+@Data
+@NoArgsConstructor
 public abstract class Document {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true, nullable = false)
     private String number;
+
     private LocalDate date;
+
+    @Column(name = "creator_user")
     private String user;
-    private double sum;
+
+    private Double sum;
+
+    @Transient
     private boolean selected;
 
-    protected Document(String number, LocalDate date, String user, double sum) {
+    protected static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+    protected Document(String number, LocalDate date, String user, Double sum) {
         this.number = number;
         this.date = date;
         this.user = user;
