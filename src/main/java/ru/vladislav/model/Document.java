@@ -1,8 +1,10 @@
 package ru.vladislav.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -10,7 +12,8 @@ import java.time.format.DateTimeFormatter;
 @Table(name = "documents")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "doc_type")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public abstract class Document {
     @Id
